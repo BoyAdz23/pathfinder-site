@@ -42,5 +42,11 @@
       "destination": "/",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/forces",
+      "destination": "/forces.html"
+    }
   ]
 }

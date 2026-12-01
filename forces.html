@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnstone for service leavers</title>
+<meta name="description" content="Turnstone for service leavers: work through realistic workplace situations and get a profile of how you lead, in language a civilian employer reads. Free when shared with you by an organisation that supports service leavers.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var t='dark';try{t=localStorage.getItem('pf-theme')||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+
+  /* The service leavers page (decision 103, 1 December 2026) shares this stylesheet with index.html. Turnstone (rewritten 2 October 2026, decision 50; broadened beyond defence 18 November 2026, decision 100). The precision look of the August site, with
+     its content brought up to what is true today. */
+  :root{
+    --bg:#F2F0EC; --surface:#FFFFFF; --inset:#EDE9E3;
+    --accent:#2B7A78; --accent-hover:#236563; --accent-light:rgba(43,122,120,0.08);
+    --gold:#8B6914; --tx1:#1C2331; --tx2:#5A6577; --tx3:#7A8494;
+    --border:#DDD9D2; --green:#2D6A4F; --amber:#92700C; --red:#9B2C2C;
+    --shadow:0 1px 3px rgba(0,0,0,0.06);
+    --grid:rgba(28,35,49,0.06);
+  }
+  html[data-theme="dark"]{
+    --bg:#0F1720; --surface:#172030; --inset:#1C2840;
+    --accent:#4DB8B4; --accent-hover:#3DA8A4; --accent-light:rgba(77,184,180,0.10);
+    --gold:#DAA520; --tx1:#E4E2DD; --tx2:#9BA5B5; --tx3:#7B8595;
+    --border:#2A3444; --green:#52B788; --amber:#D6A72C; --red:#D46A6A;
+    --shadow:0 1px 3px rgba(0,0,0,0.4);
+    --grid:rgba(228,226,221,0.06);
+  }
+  html,body{margin:0;padding:0;background:var(--bg);}
+  body{font-family:Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;color:var(--tx1);}
+  *{box-sizing:border-box;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{color:var(--accent-hover);text-decoration:underline;}
+  h1,h2,h3,h4,p,ul,ol,li{margin:0;padding:0;}
+  ul,ol{list-style:none;}
+  h1,h2,h3{text-wrap:balance;}
+  p{text-wrap:pretty;}
+
+  .mono{font-family:'Geist Mono',ui-monospace,monospace;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  section{padding:88px 32px;border-bottom:1px solid var(--border);}
+  section.alt{background:var(--inset);}
+  .label{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tx3);}
+  .label.on{color:var(--accent);}
+  .h2{margin-top:16px;font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;max-width:760px;}
+  .lede{margin-top:20px;font-size:16px;line-height:1.65;color:var(--tx2);max-width:720px;}
+  .card{background:var(--surface);box-shadow:var(--shadow);border-top:3px solid var(--accent);padding:24px;}
+  .card h3{font-size:17px;font-weight:600;margin-bottom:10px;}
+  .card p{font-size:14.5px;line-height:1.6;color:var(--tx2);}
+  .card .tag{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+  .card.gold{border-top-color:var(--gold);} .card.gold .tag{color:var(--gold);}
+  .card.green{border-top-color:var(--green);} .card.green .tag{color:var(--green);}
+  .cards{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .ruled{display:grid;gap:1px;background:var(--border);}
+  .ruled > div{background:var(--surface);padding:24px;}
+  .ruled h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+  .ruled p{font-size:15px;line-height:1.6;color:var(--tx2);}
+
+  .btn-primary{padding:14px 24px;background:var(--accent);color:#fff;font-size:14px;font-weight:500;border:none;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;}
+  .btn-primary:hover{background:var(--accent-hover);color:#fff;text-decoration:none;}
+  .btn-outline{padding:14px 24px;background:transparent;border:1px solid var(--border);color:var(--tx1);font-size:14px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+  .btn-sm-outline{padding:10px 18px;background:transparent;border:1px solid var(--accent);color:var(--accent);font-size:13.5px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;}
+  .btn-sm-outline:hover{background:var(--accent);color:#fff;text-decoration:none;}
+  .theme-toggle{height:34px;padding:0 12px;background:transparent;border:1px solid var(--border);color:var(--tx2);font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;}
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+  .nav-btn{height:34px;padding:0 16px;display:flex;align-items:center;font-size:12.5px;font-weight:500;letter-spacing:0.01em;text-decoration:none;white-space:nowrap;}
+  .nav-btn.solid{background:var(--accent);color:#fff;}
+  .nav-btn.solid:hover{background:var(--accent-hover);color:#fff;text-decoration:none;}
+  .nav-btn.line{border:1px solid var(--border);color:var(--tx1);}
+  .nav-btn.line:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+
+  /* The illustrative board: a retired scene, not one of the four rooms, so it gives nothing away. */
+  .board{position:relative;line-height:0;}
+  .board img{display:block;width:100%;height:auto;}
+  .strings{position:absolute;inset:0;width:100%;height:100%;}
+  .strings line{vector-effect:non-scaling-stroke;stroke-linecap:round;}
+  .strings .under line{stroke:rgba(0,0,0,0.55);stroke-width:7;}
+  .strings .over line{stroke:#F0B429;stroke-width:3;}
+  /* A link still being made, as in the room: dashed until the candidate says which decision it helps with. */
+  .strings .over line.pending{stroke-dasharray:6 6;}
+  .blinks li.joining{outline:1px dashed var(--accent);outline-offset:-1px;} .blinks li.joining q{font-style:italic;}
+  .bpin{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:#F0B429;color:#111416;border:2px solid #111416;font:700 13px/22px 'Geist Mono',ui-monospace,monospace;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.6);}
+  .blinks{display:grid;gap:1px;background:var(--border);}
+  .blinks li{background:var(--surface);display:grid;grid-template-columns:auto auto 1fr;gap:4px 16px;align-items:baseline;padding:12px 20px;font-size:14px;}
+  .blinks b{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;color:var(--gold);}
+  .blinks .for{font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);}
+  .blinks q{color:var(--tx2);}
+
+  .phase{background:var(--surface);padding:18px 24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:baseline;}
+  .phase > span{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:500;color:var(--accent);}
+  .phase h4{font-size:15px;font-weight:600;}
+  .phase p{margin-top:6px;font-size:14px;line-height:1.55;color:var(--tx2);}
+
+  .stat{background:var(--surface);padding:28px 24px;}
+  .stat .n{font-family:'Geist Mono',ui-monospace,monospace;font-size:40px;font-weight:500;letter-spacing:-0.03em;color:var(--tx1);font-variant-numeric:tabular-nums;}
+  .stat .d{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--tx2);}
+
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px;background:var(--surface);font-size:13.5px;color:var(--tx2);}
+  .vs span + span{color:var(--tx1);font-weight:500;}
+  .vs.head{background:var(--inset);font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);}
+  .vs.head span + span{color:var(--tx3);font-weight:400;}
+
+  .email{user-select:all;}
+
+  @media(max-width:768px){
+    section{padding:64px 20px;}
+    .grid-2col{grid-template-columns:1fr !important;}
+    .footer-bar{flex-direction:column;align-items:flex-start !important;gap:8px !important;}
+    .hide-sm{display:none !important;}
+  }
+  @media(max-width:560px){
+    .blinks li{grid-template-columns:auto 1fr;}
+    .blinks q{grid-column:1 / -1;}
+  }
+
+  /* Refresh, 9 November 2026 (decisions 97, 98): experience first, the baseline profile, search firms first. */
+
+  /* The example profile and comparison: made-up candidates, drawn the way the platform reports. */
+  .prof{background:var(--surface);box-shadow:var(--shadow);border-top:3px solid var(--accent);}
+  .prof .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:14px 20px;border-bottom:1px solid var(--border);font:500 10.5px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3);}
+  .prof .bd{padding:20px;display:grid;gap:18px;}
+  .band{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .band .chip{font:600 13px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;background:var(--accent-light);color:var(--accent);border:1px solid var(--accent);}
+  .band small{font-size:13px;color:var(--tx3);}
+  .meter{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr auto;gap:10px 14px;align-items:center;font-size:13.5px;}
+  .meter .bar{height:8px;background:var(--inset);position:relative;}
+  .meter .bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);}
+  .meter .bar.t i{background:var(--gold);}
+  .meter .v{font-family:'Geist Mono',ui-monospace,monospace;font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums;min-width:38px;text-align:right;}
+  .grp{font:500 10.5px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3);margin-bottom:-6px;}
+  .para{border-left:3px solid var(--accent);padding:4px 0 4px 14px;font-size:14px;line-height:1.6;color:var(--tx2);}
+  .para b{color:var(--tx1);font-weight:600;}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;}
+  table.cmp th{font:500 10.5px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);text-align:left;padding:12px 14px;border-bottom:2px solid var(--border);white-space:nowrap;}
+  table.cmp td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  table.cmp td.nm{color:var(--tx1);font-weight:600;}
+  table.cmp tr.gap td{background:var(--inset);font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3);padding:6px 14px;}
+  table.cmp .tst{color:var(--gold);}
+  .detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--border);border-top:3px solid var(--tx3);margin-top:32px;}
+  .detail > div{background:var(--surface);padding:18px 20px;}
+  .detail h4{font-size:14.5px;font-weight:600;margin-bottom:6px;}
+  .detail p{font-size:13.5px;line-height:1.55;color:var(--tx2);}
+  .grid-2col > *{min-width:0;}
+  /* The recruiter's candidates table, drawn to match the platform (example data). */
+  .app{margin-top:36px;background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,0.10);border:1px solid var(--border);}
+  .appbar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--inset);border-bottom:1px solid var(--border);font:500 10.5px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);}
+  .appbar .dots{display:flex;gap:6px;} .appbar .dots i{width:9px;height:9px;border-radius:50%;background:var(--border);display:block;}
+  .appbar .url{flex:1;min-width:0;background:var(--surface);padding:5px 10px;border:1px solid var(--border);color:var(--tx2);text-transform:none;letter-spacing:0.02em;font-size:11.5px;}
+  .appbar .ex{color:var(--amber);}
+  .appbody{padding:18px;display:grid;gap:14px;}
+  .apphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start;}
+  .tabs{display:flex;gap:1px;background:var(--border);border:1px solid var(--border);}
+  .tabs span{background:var(--surface);padding:8px 14px;font-size:13.5px;font-weight:600;display:grid;gap:2px;color:var(--tx2);}
+  .tabs span small{font-size:11px;font-weight:400;color:var(--tx3);}
+  .tabs span.on{background:var(--accent-light);color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent);}
+  .cmpbtn{background:var(--accent);color:#fff;font-size:12.5px;font-weight:500;padding:8px 14px;}
+  .jobs{display:flex;flex-wrap:wrap;gap:6px;}
+  .jobs span{font-size:12px;padding:5px 10px;border:1px solid var(--border);color:var(--tx2);}
+  .jobs span.on{border-color:var(--accent);color:var(--accent);background:var(--accent-light);}
+  .filt{border:1px solid var(--border);padding:12px 14px;display:grid;gap:10px;background:var(--bg);}
+  .filt b{font-size:13px;font-weight:600;}
+  .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;}
+  .fg label{display:grid;gap:4px;font-size:11.5px;color:var(--tx2);}
+  .fg label span{border:1px solid var(--border);background:var(--surface);padding:5px 8px;font-size:12px;color:var(--tx1);}
+  .tw{overflow-x:auto;border:1px solid var(--border);}
+  table.ct{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap;}
+  table.ct th{text-align:left;padding:9px 10px;font-size:11.5px;font-weight:600;color:var(--tx2);border-bottom:1px solid var(--border);background:var(--surface);}
+  table.ct tr.grp th{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);border-bottom:none;padding-bottom:0;}
+  table.ct th.srt{color:var(--accent);}
+  table.ct td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--tx2);font-variant-numeric:tabular-nums;vertical-align:middle;}
+  table.ct .gs{border-left:1px solid var(--border);}
+  table.ct td.nm{color:var(--tx1);font-weight:600;}
+  .rc{display:grid;gap:3px;} .rc > span:first-child{color:var(--tx1);font-weight:500;}
+  .sq{display:flex;gap:2px;} .sq i{width:7px;height:7px;border:1px solid var(--accent);display:block;} .sq i.on{background:var(--accent);}
+  .tp{color:var(--gold);font-weight:500;}
+  .bandtag{font:600 11px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.06em;text-transform:uppercase;padding:3px 8px;border:1px solid;}
+  .b-strong{color:#fff;background:var(--accent);border-color:var(--accent);}
+  .b-solid{color:var(--accent);background:var(--accent-light);border-color:var(--accent);}
+  .b-developing{color:var(--amber);border-color:var(--amber);}
+  .cb{display:inline-block;width:14px;height:14px;border:1.5px solid var(--tx3);vertical-align:middle;}
+  .cb.on{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--surface);}
+  .sent{font-size:12px;} .jt{font-size:11.5px;padding:2px 7px;background:var(--inset);color:var(--tx2);}
+  .open{color:var(--accent);font-weight:500;font-size:12.5px;}
+  .appnote{font-size:12.5px;color:var(--tx3);}
+  .seven{margin-top:40px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:20px;align-items:start;}
+  .tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--border);border-top:3px solid var(--accent);}
+  .tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border-top:3px solid var(--gold);}
+  .tile{background:var(--surface);padding:18px 16px;display:flex;flex-direction:column;gap:8px;}
+  .tile .no{font:500 22px 'Geist Mono',ui-monospace,monospace;color:var(--accent);letter-spacing:-0.02em;}
+  .tile.t .no{color:var(--gold);}
+  .tile h4{font-size:15px;font-weight:600;line-height:1.25;}
+  .tile p{font-size:13px;line-height:1.5;color:var(--tx2);}
+  .tile .rooms{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:4px;}
+  .tile .rooms span{font:500 10px 'Geist Mono',ui-monospace,monospace;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:3px 6px;}
+  .brace{margin-top:10px;padding:10px 14px;border:1px solid var(--accent);border-top:none;position:relative;font-size:13px;color:var(--tx2);background:var(--accent-light);}
+  .brace b{color:var(--accent);font-weight:600;}
+  .brace.t{border-color:var(--gold);background:transparent;} .brace.t b{color:var(--gold);}
+  @media(max-width:1000px){ .seven{grid-template-columns:1fr;} }
+  @media(max-width:640px){ .tiles4{grid-template-columns:repeat(2,minmax(0,1fr));} .tiles3{grid-template-columns:1fr;} }
+  .rl{fill:var(--tx2);font:500 11.5px Geist,system-ui,sans-serif;}
+  .cards.four{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .cs-frame{border:1px solid var(--border);border-top:4px solid var(--gold);background:var(--bg);padding:40px;}
+  .cs-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;}
+  .cs-badge{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:5px 10px;}
+  .cs-traction{margin-top:40px;border-top:1px solid var(--border);padding-top:28px;}
+  .cs-traction .ruled{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr));}
+  .cs-traction .ruled p b{color:var(--tx1);font-weight:600;}
+  @media(max-width:900px){ .cs-traction .ruled{grid-template-columns:1fr;} }
+  @media(max-width:768px){ .cs-frame{padding:24px 18px;} }
+  @media(max-width:1000px){ .cards.four{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media(max-width:560px){ .cards.four{grid-template-columns:1fr;} }
+</style>
+
+<body>
+<div style="background:var(--bg);color:var(--tx1);min-height:100vh;">
+
+  <!-- For service leavers (decision 103). Unlisted: linked from the partner email only, never from index.html. The
+       picture is a generated scene in the rooms' style that matches no room anyone sits (Adam, 1 December; decision 103
+       record note), so nothing on this page gives a head start. -->
+  <header style="position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);">
+    <div style="max-width:1180px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <div style="display:flex;align-items:baseline;gap:12px;min-width:0;">
+        <span style="font-size:17px;font-weight:700;letter-spacing:-0.01em;">Turnstone</span>
+        <span class="mono hide-sm" style="font-size:10.5px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--tx3);">For service leavers</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle colour scheme">Dark</button>
+        <a href="https://pathfinder-liard-delta.vercel.app/login" class="nav-btn line">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section>
+    <div class="wrap">
+      <div class="label on">For service leavers</div>
+      <h1 class="h2" style="font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-0.03em;max-width:900px;">Show a civilian employer how you lead.</h1>
+      <p class="lede" style="font-size:18px;">You've led people through situations most civilian managers never meet. Turnstone helps an employer see it. Work through realistic workplace situations, then get a profile of your own that puts how you lead into the language a civilian employer reads.</p>
+      <p class="lede">Free when it's shared with you by an organisation that supports service leavers.</p>
+    </div>
+  </section>
+
+  <!-- 01 What you do -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="label on">01 / What you do</div>
+      <h2 class="h2">Not a questionnaire. A situation you work through.</h2>
+      <p class="lede">Each situation is a civilian workplace in the middle of something. You look around the scene, pin what matters, join up what belongs together, and make the calls. Then the news changes, and you decide what to do with it.</p>
+      <div style="margin-top:36px;background:var(--surface);box-shadow:var(--shadow);border-top:3px solid var(--accent);">
+        <div class="mono" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 20px;border-bottom:1px solid var(--border);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3);">
+          <span>Turnstone · Evidence board</span>
+          <span>An example situation</span>
+        </div>
+        <div class="board">
+          <img src="uploads/meeting-room.jpg" alt="A meeting in progress in a company meeting room: a woman across the table, a man sliding a sheet of paper across, another writing, with a project chart, a whiteboard and an open-plan office behind glass. Five gold pins, two joined by gold strings and one dashed string still being joined." width="1600" height="893" loading="lazy">
+          <svg class="strings" viewBox="0 0 1000 558" preserveAspectRatio="none" aria-hidden="true">
+            <g class="under"><line x1="464" y1="106" x2="910" y2="98"/><line x1="480" y1="410" x2="700" y2="415"/><line x1="509" y1="225" x2="464" y2="106"/></g>
+            <g class="over"><line x1="464" y1="106" x2="910" y2="98"/><line x1="480" y1="410" x2="700" y2="415"/><line class="pending" x1="509" y1="225" x2="464" y2="106"/></g>
+          </svg>
+          <span class="bpin" style="left:46.4%;top:19.0%;">1</span>
+          <span class="bpin" style="left:91.0%;top:17.5%;">2</span>
+          <span class="bpin" style="left:50.9%;top:40.3%;">3</span>
+          <span class="bpin" style="left:48.0%;top:73.5%;">4</span>
+          <span class="bpin" style="left:70.0%;top:74.4%;">5</span>
+        </div>
+        <p style="padding:12px 20px;border-top:1px solid var(--border);font-size:13px;line-height:1.5;color:var(--tx3);">An example in the style of the situations. Gold pins mark what you notice; strings join what you think belongs together, and the dashed one is still being joined. Pins and strings shown for illustration.</p>
+      </div>
+
+      <div class="ruled" style="margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));border-top:3px solid var(--accent);"><div class="phase"><span>01</span><div><h4>Pin</h4><p>Find what matters in the scene and your briefing. Not everything that looks important is.</p></div></div><div class="phase"><span>02</span><div><h4>Join</h4><p>Link what belongs together, and say in your own words what it tells you.</p></div></div><div class="phase"><span>03</span><div><h4>Decide</h4><p>Make the calls the situation needs.</p></div></div><div class="phase"><span>04</span><div><h4>The news</h4><p>The situation changes. Decide what you change, and what you hold.</p></div></div><div class="phase"><span>05</span><div><h4>Approach</h4><p>Choose who to go to, and in what order.</p></div></div><div class="phase"><span>06</span><div><h4>Last look</h4><p>Say what would genuinely change your mind.</p></div></div></div>
+
+      <p class="mono" style="margin-top:24px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);line-height:1.8;">A short practice room first · then 4 situations, about 15 to 20 minutes each<br>at your own pace · stop and come back whenever you like</p>
+    </div>
+  </section>
+
+  <!-- 02 Why it helps: their strengths first, then why employers miss them (Adam, 1 December: never imply a deficit) -->
+  <section>
+    <div class="wrap grid-2col" style="display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:56px;align-items:start;">
+      <div>
+        <div class="label on">02 / Why it helps</div>
+        <h2 class="h2">Your experience, in an employer's language.</h2>
+      </div>
+      <div style="display:grid;gap:20px;">
+        <p class="lede" style="margin-top:0;">Making sound calls with incomplete information, reading people and situations quickly, changing course when the picture changes: civilian employers want exactly what you've done for years. A CV of postings and ranks rarely shows it, and an interview gives you an hour to try.</p>
+        <div class="ruled" style="border-top:3px solid var(--gold);">
+          <div><h3>Evidence in their terms</h3><p>What you noticed, what you joined up and the calls you made, described in words a civilian employer recognises, with lines you can use in a CV and at interview.</p></div>
+          <div><h3>A fair, consistent picture</h3><p>Everyone meets the same situations, scored the same way, so your profile rests on what you did, not on how well a CV reads.</p></div>
+          <div><h3>Help shape it</h3><p>You'd be among the first to sit Turnstone. Tell us what works and what doesn't, inside the platform at any point, and help make it better for the people who follow you.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 What you get -->
+  <section class="alt">
+    <div class="wrap grid-2col" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start;">
+      <div>
+        <div class="label on">03 / What you get</div>
+        <h2 class="h2">A profile of your own, written for you.</h2>
+        <p class="lede">Honest and useful, never flattering: how you lead, what to develop, and help putting it into words.</p>
+        <div class="ruled" style="margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:3px solid var(--gold);">
+          <div><h3>A short report after each situation</h3><p>How you went about it, while it's still fresh.</p></div>
+          <div><h3>Your full profile</h3><p>Your strengths and what to develop, in plain English an employer reads.</p></div>
+          <div><h3>Words you can use</h3><p>Interview phrases and CV lines from what you actually did, and a prompt to turn each strength into a story from your own career.</p></div>
+          <div><h3>Ready for the interview</h3><p>The questions you may be asked about it, so you can prepare your examples.</p></div>
+        </div>
+      </div>
+      <div class="prof" style="border-top-color:var(--gold);">
+        <div class="hd"><span>Your profile · Your strengths</span><span>Example</span></div>
+        <div class="bd">
+          <p class="para" style="border-left-color:var(--gold);"><b>Judgement under pressure.</b> You revised your advice when new information arrived, rather than defending your first answer.</p>
+          <div style="display:grid;gap:8px;">
+            <div class="grp">Turn it into a story</div>
+            <p style="font-size:14px;line-height:1.6;color:var(--tx2);">A phrase is a start; an example is what an interviewer remembers. Think of one time in your career that shows it, and put it in three lines.</p>
+          </div>
+          <div style="display:grid;gap:8px;">
+            <div class="grp">Before you talk your profile through</div>
+            <p style="font-size:14px;line-height:1.6;color:var(--tx2);">Where have you done this in your career? Take one example: what was happening, what did you do, and what changed because of it?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 What it isn't -->
+  <section>
+    <div class="wrap">
+      <div class="label on">04 / Good to know</div>
+      <h2 class="h2">Not a personality test, and nothing you pass or fail.</h2>
+      <div class="ruled" style="margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:3px solid var(--accent);">
+        <div><h3>You do, rather than describe yourself</h3><p>No questions about what you're like. Your profile comes from what you did in the situations.</p></div>
+        <div><h3>Built with AI, scored without it</h3><p>We use AI to help design and build Turnstone. Your results never depend on it: fixed rules score every situation, the same for everyone, and every line of your profile traces back to something you did.</p></div>
+        <div><h3>No pass marks</h3><p>Nothing about you is decided by it. It's yours to learn from and use.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Your information -->
+  <section class="alt">
+    <div class="wrap grid-2col" style="display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:56px;align-items:start;">
+      <div>
+        <div class="label on">05 / Your information</div>
+        <h2 class="h2">Your results stay yours.</h2>
+      </div>
+      <div style="display:grid;gap:14px;">
+        <p class="lede" style="margin-top:0;">Your individual results are never shared with employers, recruiters, the organisation that shared the link, or anyone else. Your profile is yours to show to whoever you choose.</p>
+        <p style="font-size:14.5px;line-height:1.6;color:var(--tx2);">Turnstone is still being refined, and your sitting helps us check it works fairly and reliably. You'll read the full notice, including how long we keep your information and how to have it deleted, before you start. Data is kept on secure servers in London.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 How to join -->
+  <section>
+    <div class="wrap">
+      <div class="label on">06 / How to join</div>
+      <h2 class="h2">Through the link you've been sent.</h2>
+      <div class="ruled" style="margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:3px solid var(--accent);">
+        <div class="phase"><span>01</span><div><h4>Open your link</h4><p>From the organisation that shared Turnstone with you.</p></div></div>
+        <div class="phase"><span>02</span><div><h4>Create your account</h4><p>Read the notice, agree, and choose a password. No emails to wait for.</p></div></div>
+        <div class="phase"><span>03</span><div><h4>Work through it</h4><p>The practice room, then the four situations, at your own pace.</p></div></div>
+        <div class="phase"><span>04</span><div><h4>Read your profile</h4><p>Ready as soon as you finish the last situation.</p></div></div>
+      </div>
+      <p style="margin-top:24px;font-size:14.5px;line-height:1.6;color:var(--tx2);">Already joined? <a href="https://pathfinder-liard-delta.vercel.app/login" style="color:var(--accent);">Sign in</a>. Questions? Email adam@generativeaisolutions.com.</p>
+    </div>
+  </section>
+
+  <footer style="padding:40px 32px 56px;">
+    <div class="footer-bar mono" style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx3);">
+      <span>Turnstone · Built by <a href="https://www.generativeaisolutions.com" style="color:var(--tx3);text-decoration:underline;">Generative AI Solutions</a></span>
+      <span>&copy; 2026 Generative AI Solutions</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function() {
+  var theme = 'dark';
+  try { theme = localStorage.getItem('pf-theme') || 'dark'; } catch(e) {}
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = document.getElementById('themeToggle');
+  function updateLabel() { btn.textContent = theme === 'dark' ? 'Light' : 'Dark'; }
+  updateLabel();
+  btn.addEventListener('click', function() {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('pf-theme', theme); } catch(e) {}
+    updateLabel();
+  });
+})();
+</script>
+<!-- Vercel Web Analytics: cookieless visit counts (18 November 2026) -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
